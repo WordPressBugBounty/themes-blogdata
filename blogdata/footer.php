@@ -10,7 +10,6 @@
 <?php do_action('blogdata_action_footer_missed_section'); ?>
     <!--==================== FOOTER AREA ====================-->
     <?php $footer_bg_img = blogdata_get_option('blogdata_footer_bg_img');
-    $blogdata_footer_overlay_color = get_theme_mod('blogdata_footer_overlay_color');
     function get_footer_bg_img() {
         if ( blogdata_get_option('blogdata_footer_bg_img') > 0 ) {
             return wp_get_attachment_url( blogdata_get_option('blogdata_footer_bg_img') );
@@ -18,7 +17,7 @@
     } ?>
     <footer class="footer one <?php echo esc_attr($footer_bg_img != '' ? 'back-img' : '' ); ?>"
     <?php if ( ! empty( $footer_bg_img ) && get_footer_bg_img() ) { ?> style="background-image:url('<?php echo esc_url( get_footer_bg_img() ); ?>');" <?php } ?> >
-        <div class="overlay" style="background-color: <?php echo esc_attr( $blogdata_footer_overlay_color ); ?>;"></div>
+        <div class="overlay">
             <!--Start bs-footer-widget-area-->
             <?php if ( is_active_sidebar( 'footer_widget_area' ) ) { ?>
                 <div class="bs-footer-widget-area">
@@ -39,8 +38,9 @@
                     <div class="container">
                         <div class="row align-center">
                             <div class="col-lg-6 col-md-6">
+                                <?php blogdata_target_element('section', 'footer_options', 'Click To Edit Footer.');?>
                                 <div class="footer-logo text-xs">
-                                    <?php the_custom_logo(); 
+                                    <?php the_custom_logo();
                                         do_action('blogdata_action_footer_site_title_tagline');
                                     ?>
                                 </div>

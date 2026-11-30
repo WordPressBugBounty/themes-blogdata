@@ -180,7 +180,7 @@ Blogdata_Customizer_Control::add_field(
         'label' => esc_html__('Overlay Color', 'blogdata'),
 		'section'  => 'footer_options',
 		'transport'  => 'postMessage', 
-        'default' => '',
+        'default' => $blogdata_default['blogdata_footer_overlay_color'], 
         'sanitize_callback' => 'blogdata_sanitize_alpha_color',
 	)
 );

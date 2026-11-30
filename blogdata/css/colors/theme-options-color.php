@@ -28,6 +28,9 @@ body.dark .site-branding-text .site-title a:hover{
   color: <?php echo esc_attr(get_theme_mod('header_text_dark_color_on_hover','#a90e6d'))?> !important;
 }
 /* Footer Color*/
+footer.one .overlay {
+  background-color: <?php echo blogdata_get_option('blogdata_footer_overlay_color'); ?>;
+}
 footer .bs-footer-copyright {
   background: <?php echo blogdata_get_option('blogdata_footer_copy_bg'); ?>;
 }

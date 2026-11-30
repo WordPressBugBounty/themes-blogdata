@@ -58,21 +58,18 @@ function blogdata_get_default_theme_options() {
     $defaults['global_widget_excerpt_setting'] = 'trimmed-content';
     $defaults['global_date_display_setting'] = 'theme-date';
 
-    // filter.
-    $defaults = apply_filters('blogdata_filter_default_theme_options', $defaults);
-
     // You Missed Section.
     $defaults['you_missed_enable'] = true;
     $defaults['you_missed_title'] = __('You Missed', 'blogdata');
-
-    $defaults['blogdata_footer_bg_img'] = '';
-
+    
     // Copyright.
     $defaults['blogdata_footer_copyright'] = __('Copyright &copy; All rights reserved','blogdata');
     
     // Footer
     $defaults['blogdata_footer_copy_bg'] = '';
     $defaults['blogdata_footer_copy_text'] = '';
+    $defaults['blogdata_footer_bg_img'] = '';
+    $defaults['blogdata_footer_overlay_color'] = '';
     
     // Typography Section.
     // Body
@@ -84,6 +81,9 @@ function blogdata_get_default_theme_options() {
 
     // Body Background Color
     $defaults['body_background_color'] = blogdata_background_color();
+
+    // filter.
+    $defaults = apply_filters('blogdata_filter_default_theme_options', $defaults);
 
 	return $defaults;
 }
