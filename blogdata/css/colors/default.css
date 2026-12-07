@@ -1076,7 +1076,7 @@ footer.one .overlay {
 	background: var(--ftbackcolor);
 }
 footer[style*="background-image"] .overlay {
-	background: #f2f2f8bf;
+	background: #0f1012bf;
 }
 footer.one .bs-footer-copyright {
 	border-color: #bdbdbd;

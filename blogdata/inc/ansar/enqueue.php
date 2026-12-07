@@ -93,8 +93,6 @@ function blogdata_custom_js() {
 	wp_enqueue_script('blogdata-dark', BLOGDATA_THEME_URI . 'js/dark.js' , array('jquery'), BLOGDATA_THEME_VERSION );
 
 	theme_options_color();
-
-	theme_options_dark_color();
 }
 add_action('wp_footer','blogdata_custom_js');
 

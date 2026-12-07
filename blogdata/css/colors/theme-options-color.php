@@ -28,9 +28,6 @@ body.dark .site-branding-text .site-title a:hover{
   color: <?php echo esc_attr(get_theme_mod('header_text_dark_color_on_hover','#a90e6d'))?> !important;
 }
 /* Footer Color*/
-footer.one .overlay {
-  background-color: <?php echo blogdata_get_option('blogdata_footer_overlay_color'); ?>;
-}
 footer .bs-footer-copyright {
   background: <?php echo blogdata_get_option('blogdata_footer_copy_bg'); ?>;
 }
@@ -59,6 +56,18 @@ function blogdata_customize_options() {
   // Initialize string
   $blogdata_custom_css = '';
 
+  if ( ! function_exists('blogdata_get_footer_bg_img') ) {
+    function blogdata_get_footer_bg_img() {
+      $img_id = blogdata_get_option('blogdata_footer_bg_img');
+      if ($img_id) {
+          return wp_get_attachment_url($img_id);
+      }
+      return '';
+    }
+  }
+  $footer_bg_img                 = blogdata_get_footer_bg_img();
+	$blogdata_footer_overlay_color = blogdata_get_option('blogdata_footer_overlay_color');
+
   if ( get_theme_mod('enable_blogdata_typo', false) == true) {
     /* Headings Typography*/
     $blogdata_custom_css .= ':root { 
@@ -82,6 +91,16 @@ function blogdata_customize_options() {
   $blogdata_custom_css   .= blogdata_customizer_value( 'blogdata_footer_main_logo_width', 'footer .bs-footer-bottom-area .custom-logo, footer .bs-footer-copyright .custom-logo', array( 'width' ), array( 210, 170, 130 ), 'px' );
   $blogdata_custom_css   .= blogdata_customizer_value( 'blogdata_footer_main_logo_height', 'footer .bs-footer-bottom-area .custom-logo, footer .bs-footer-copyright .custom-logo', array( 'height' ), array( 70, 50, 40 ), 'px' );
     
+  
+  /* Footer Background Image */
+	if( ! empty($footer_bg_img)) {
+		$blogdata_custom_css .= 'footer.footer.back-img { background-image: url("' . esc_url($footer_bg_img) . '");}';
+		$blogdata_custom_css .= 'footer.footer.one .overlay { background: #0f1012bf; }';
+	}
+	if( ! empty($blogdata_footer_overlay_color)) {
+		$blogdata_custom_css .= 'footer.footer.one .overlay {	background:' . esc_attr($blogdata_footer_overlay_color) . ';}';
+	}
+
   // Attach to the handle
   if ( ! empty( $blogdata_custom_css ) ) {
     wp_add_inline_style( 'blogdata-style', $blogdata_custom_css );

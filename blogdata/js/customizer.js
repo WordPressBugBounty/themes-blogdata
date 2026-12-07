@@ -74,7 +74,7 @@
 			if(newVal !== ''){
 				$('footer .overlay').css('background', newVal);
 			}else{
-				$('footer .overlay').css('background', '');
+				$('footer .overlay').css('background', '#F2F2F8');
 			}
 		} );
 	} );

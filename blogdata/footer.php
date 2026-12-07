@@ -9,14 +9,7 @@
 <!-- </main> -->
 <?php do_action('blogdata_action_footer_missed_section'); ?>
     <!--==================== FOOTER AREA ====================-->
-    <?php $footer_bg_img = blogdata_get_option('blogdata_footer_bg_img');
-    function get_footer_bg_img() {
-        if ( blogdata_get_option('blogdata_footer_bg_img') > 0 ) {
-            return wp_get_attachment_url( blogdata_get_option('blogdata_footer_bg_img') );
-        }
-    } ?>
-    <footer class="footer one <?php echo esc_attr($footer_bg_img != '' ? 'back-img' : '' ); ?>"
-    <?php if ( ! empty( $footer_bg_img ) && get_footer_bg_img() ) { ?> style="background-image:url('<?php echo esc_url( get_footer_bg_img() ); ?>');" <?php } ?> >
+    <footer class="footer one back-img">
         <div class="overlay">
             <!--Start bs-footer-widget-area-->
             <?php if ( is_active_sidebar( 'footer_widget_area' ) ) { ?>

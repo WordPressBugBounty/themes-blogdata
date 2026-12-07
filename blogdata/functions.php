@@ -63,10 +63,7 @@
 
 	/* custom-color file. */
 	require( get_template_directory() . '/css/colors/theme-options-color.php');
-
-	/* custom-dark-color file. */
-	require( get_template_directory() . '/css/colors/theme-options-dark-color.php');
-
+	
 
 if ( ! function_exists( 'blogdata_setup' ) ) :
 /**
